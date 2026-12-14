@@ -33,7 +33,6 @@ class Status:
                 try:
                     s = serial.Serial("/dev/ttyACM0", timeout = 0.1)
                     s.write(serial_data)
-                    assert(s.read() == 0x69)
                 except:
                     pass
 
@@ -55,11 +54,10 @@ class Status:
         async for msg in self._channel.history():
             if msg.webhook_id == self._webhook.id:
                 self._msg = msg.id
-                await self._webhook.edit_message(self._msg, content = None, embed = self._content)
 
         # No status message found, create a new one
         if self._msg is None:
-            msg = await self._webhook.send(None, embed = self._content, username = "Server Status",
+            msg = await self._webhook.send("_ _", username = "Server Status",
                 wait = True, allowed_mentions = discord.AllowedMentions.none())
             self._msg = msg.id
 
